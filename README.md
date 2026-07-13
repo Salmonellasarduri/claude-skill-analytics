@@ -1,5 +1,7 @@
 # claude-skill-analytics
 
+[![CI](https://github.com/Salmonellasarduri/claude-skill-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/Salmonellasarduri/claude-skill-analytics/actions/workflows/ci.yml)
+
 > **Japanese / 日本語**: [README.ja.md](README.ja.md)
 
 A Claude Code plugin that automatically tracks skill usage and generates ranked reports with actionable recommendations.
