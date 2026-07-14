@@ -1,0 +1,34 @@
+name: Bug report
+description: Report missing, incorrect, or unsafe skill analytics behavior
+title: "[Bug]: "
+body:
+  - type: markdown
+    attributes:
+      value: Do not attach real analytics logs. Replace session IDs and private skill names with synthetic values.
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      description: Release tag or commit SHA
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, Claude Code version, and Python version
+    validations:
+      required: true
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Reproduction
+      description: Minimal steps using synthetic event data
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual behavior
+    validations:
+      required: true

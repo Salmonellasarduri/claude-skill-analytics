@@ -10,28 +10,22 @@ Know which skills drive your workflow, which ones are dormant, and which ones ar
 
 ## Quick Start
 
-**1. Clone into your plugins directory:**
+**1. Add this repository as a plugin marketplace:**
 
 ```bash
-cd ~/.claude/plugins/local-curated/
+claude plugin marketplace add Salmonellasarduri/claude-skill-analytics
+claude plugin install claude-skill-analytics@salmonellasarduri-tools
+```
+
+Restart Claude Code after installation. The plugin then logs skill usage
+automatically in each project where it is enabled.
+
+For local development or evaluation without a persistent install:
+
+```bash
 git clone https://github.com/Salmonellasarduri/claude-skill-analytics.git
+claude --plugin-dir ./claude-skill-analytics
 ```
-
-Or download and extract into `~/.claude/plugins/local-curated/claude-skill-analytics/`.
-
-**2. Enable the plugin in your project:**
-
-Open `.claude/settings.json` in your project and add:
-
-```json
-{
-  "enabledPlugins": {
-    "claude-skill-analytics@local-curated": true
-  }
-}
-```
-
-That's it. The plugin starts logging skill usage automatically.
 
 ## Usage
 
@@ -162,27 +156,20 @@ This plugin records **only** the following fields per skill invocation:
 
 **Not recorded:** project paths, file names, code snippets, skill arguments, or any other content.
 
-Log files are stored in `logs/skill_usage.jsonl` within your project directory. Add `logs/` to your `.gitignore` to prevent accidental commits.
+The plugin does not transmit analytics to an external service. Log files stay
+in `logs/skill_usage.jsonl` within your project directory until you delete
+them. Skill names and session IDs may still reveal private workflow details,
+so add `logs/` to your `.gitignore` and do not attach real logs to issues.
 
 ## Uninstall
 
-**1.** Remove from `.claude/settings.json`:
-
-```json
-{
-  "enabledPlugins": {
-    "claude-skill-analytics@local-curated": false
-  }
-}
-```
-
-**2.** Delete the plugin directory:
+**1.** Uninstall the plugin:
 
 ```bash
-rm -rf ~/.claude/plugins/local-curated/claude-skill-analytics
+claude plugin uninstall claude-skill-analytics@salmonellasarduri-tools
 ```
 
-**3.** Optionally delete log data:
+**2.** Optionally delete log data from each project:
 
 ```bash
 rm logs/skill_usage.jsonl logs/.last_skill_report

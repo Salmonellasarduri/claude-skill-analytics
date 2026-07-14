@@ -1,0 +1,14 @@
+{
+  "name": "salmonellasarduri-tools",
+  "description": "Small, local-first tools for Claude Code workflows",
+  "owner": {
+    "name": "Salmonellasarduri"
+  },
+  "plugins": [
+    {
+      "name": "claude-skill-analytics",
+      "source": "./",
+      "description": "Local skill usage analytics for Claude Code"
+    }
+  ]
+}

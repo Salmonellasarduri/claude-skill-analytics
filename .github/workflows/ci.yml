@@ -29,6 +29,7 @@ jobs:
         run: |
           python -m compileall -q hooks scripts
           python -m json.tool .claude-plugin/plugin.json >/dev/null
+          python -m json.tool .claude-plugin/marketplace.json >/dev/null
           python -m json.tool hooks/hooks.json >/dev/null
 
       - name: Smoke test logging and analytics
