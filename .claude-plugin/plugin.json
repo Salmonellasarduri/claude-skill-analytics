@@ -1,8 +1,13 @@
 {
   "name": "claude-skill-analytics",
+  "version": "0.1.1",
   "description": "Automatic skill usage tracking and analytics for Claude Code. Logs every skill invocation via PostToolUse hook, generates ranked reports with dormancy detection and actionable recommendations.",
   "author": {
     "name": "nabetama",
     "url": "https://github.com/Salmonellasarduri"
-  }
+  },
+  "repository": "https://github.com/Salmonellasarduri/claude-skill-analytics",
+  "homepage": "https://github.com/Salmonellasarduri/claude-skill-analytics#readme",
+  "license": "MIT",
+  "keywords": ["analytics", "skills", "hooks", "local-first"]
 }

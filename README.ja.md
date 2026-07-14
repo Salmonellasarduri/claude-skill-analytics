@@ -8,26 +8,22 @@ Claude Code のスキル利用状況を自動で記録・分析するプラグ�
 
 ## クイックスタート
 
-**1. プラグインディレクトリにクローン:**
+**1. このリポジトリをプラグイン marketplace として追加:**
 
 ```bash
-cd ~/.claude/plugins/local-curated/
+claude plugin marketplace add Salmonellasarduri/claude-skill-analytics
+claude plugin install claude-skill-analytics@salmonellasarduri-tools
+```
+
+インストール後に Claude Code を再起動してください。有効な各プロジェクトでスキル
+呼び出しが自動記録されます。
+
+永続インストールせず、ローカルで試す場合:
+
+```bash
 git clone https://github.com/Salmonellasarduri/claude-skill-analytics.git
+claude --plugin-dir ./claude-skill-analytics
 ```
-
-**2. プロジェクトで有効化:**
-
-`.claude/settings.json` に追加:
-
-```json
-{
-  "enabledPlugins": {
-    "claude-skill-analytics@local-curated": true
-  }
-}
-```
-
-これだけ。以降、スキル呼び出しは自動でログされます。
 
 ## 使い方
 
@@ -155,27 +151,20 @@ INVESTIGATE_MIN_CALLS = 3     # フラグを立てる最低呼び出し回数
 
 **記録されないもの:** プロジェクトのパス、ファイル名、コード断片、スキルの引数、その他のコンテンツ。
 
-ログファイルはプロジェクト内の `logs/skill_usage.jsonl` に保存されます。誤コミット防止のため `.gitignore` に `logs/` を追加してください。
+分析データを外部サービスへ送信する処理はありません。ログはプロジェクト内の
+`logs/skill_usage.jsonl` に保存され、削除するまで残ります。スキル名と session ID
+だけでも非公開の workflow が推測される可能性があるため、`.gitignore` に `logs/`
+を追加し、実ログを Issue に添付しないでください。
 
 ## アンインストール
 
-**1.** `.claude/settings.json` から削除:
-
-```json
-{
-  "enabledPlugins": {
-    "claude-skill-analytics@local-curated": false
-  }
-}
-```
-
-**2.** プラグインディレクトリを削除:
+**1.** プラグインをアンインストール:
 
 ```bash
-rm -rf ~/.claude/plugins/local-curated/claude-skill-analytics
+claude plugin uninstall claude-skill-analytics@salmonellasarduri-tools
 ```
 
-**3.** ログデータを削除（任意）:
+**2.** 各プロジェクトのログデータを削除（任意）:
 
 ```bash
 rm logs/skill_usage.jsonl logs/.last_skill_report
